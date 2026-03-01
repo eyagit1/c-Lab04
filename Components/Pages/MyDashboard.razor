@@ -1,6 +1,6 @@
 @page "/dashboard"
 @rendermode InteractiveServer
-@using DashboardData.Services 
+@using DashboardData.Services
 @inject ISensorService SensorService // "Inject the service!"
 
 @inject NavigationManager Navigation
@@ -38,6 +38,12 @@
 </p>
 
 @using DashboardData.Models
+@code {
+    void GoToAddSensor()
+    {
+        Navigation.NavigateTo("/add-sensor");
+    }
+}
 @if (_isLoading)
 {
     <p><em>Loading data...</em></p>
@@ -90,11 +96,6 @@ else
         _sensors = await SensorService.GetSensorsAsync();
         _isLoading = false;
 
-    }
-
-    private void GoToAddSensor()
-    {
-        Navigation.NavigateTo("/add-sensor");
     }
 
 }
